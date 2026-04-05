@@ -1,0 +1,250 @@
+:root {
+    --bg-color: #ffd1dc; /* Light pink background */
+    --box-bg: rgba(255, 255, 255, 0.85); /* Box background */
+    --text-color: #d1124d; /* Deep pink/red */
+    --border-color: #c90a42; /* Even deeper pink */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    font-family: "Pixelify Sans", sans-serif;
+    overflow: hidden; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#heart-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Make sure mouse clicks go to the content */
+    z-index: 1; /* Below the main content box */
+}
+
+#heart-container canvas {
+    display: block;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    background-color: var(--box-bg);
+    padding: 3rem 2rem;
+    max-width: 600px;
+    width: 90%;
+    
+    /* Pixel art border approach using box-shadow */
+    border: 4px solid var(--border-color);
+    border-radius: 4px;
+    box-shadow: 
+        inset -4px -4px 0 0 rgba(0,0,0,0.1),
+        8px 8px 0 0 rgba(201, 10, 66, 0.3); /* Retro offset shadow */
+        
+    opacity: 0;
+    transform: translateY(30px);
+    animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 0.2s; /* Give it a brief delay before popping in */
+}
+
+@keyframes popIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.pixel-text {
+    color: var(--text-color);
+    margin: 15px 0;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+    word-spacing: 2px;
+}
+
+h1.pixel-text {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+p.pixel-text {
+    font-size: 1.5rem;
+    line-height: 1.6;
+}
+
+.bounce {
+    animation: bounce 3s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.pixel-btn {
+    margin-top: 35px;
+    padding: 15px 25px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background-color: var(--text-color);
+    color: white;
+    border: 4px solid #8e072f;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 
+        inset -4px -4px 0 0 rgba(0,0,0,0.3),
+        inset 4px 4px 0 0 rgba(255,255,255,0.4);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.pixel-btn:hover {
+    transform: scale(1.05);
+    background-color: #ff1a66;
+}
+
+.pixel-btn:active {
+    transform: scale(0.95);
+    box-shadow: 
+        inset 4px 4px 0 0 rgba(0,0,0,0.3),
+        inset -4px -4px 0 0 rgba(255,255,255,0.4);
+}
+
+/* Scenarios Styles */
+.scenarios-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    z-index: 10;
+    flex-wrap: wrap; /* Allows multiple boxes */
+    gap: 30px;
+    overflow-y: auto; /* Scroll if many boxes */
+}
+
+.scenario-box {
+    background-color: var(--box-bg);
+    border: 4px solid var(--border-color);
+    border-radius: 15px; /* Rounded corners */
+    padding: 20px;
+    box-shadow: 
+        inset -4px -4px 0 0 rgba(0,0,0,0.1),
+        8px 8px 0 0 rgba(201, 10, 66, 0.3);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.2s;
+    text-align: center;
+    max-width: 320px; /* Reduced to fit grid nicely */
+    cursor: pointer;
+}
+
+.scenario-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scenario-box.visible:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        inset -4px -4px 0 0 rgba(0,0,0,0.1),
+        12px 12px 0 0 rgba(201, 10, 66, 0.5);
+}
+
+.scenario-box canvas {
+    border-radius: 10px;
+    border: 4px solid #8e072f;
+    image-rendering: pixelated; /* Enhances pixel art look */
+    background-color: #0b0c10;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.scenario-caption {
+    font-size: 1.3rem;
+    margin-top: 15px;
+    color: var(--text-color);
+}
+
+.final-note-box {
+    max-width: 680px;
+    width: min(680px, calc(100% - 40px));
+    cursor: default;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,232,240,0.98));
+}
+
+.final-note-box.visible:hover {
+    transform: translateY(0);
+    box-shadow: 
+        inset -4px -4px 0 0 rgba(0,0,0,0.1),
+        8px 8px 0 0 rgba(201, 10, 66, 0.3);
+}
+
+.final-note-text {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    padding: 24px 10px;
+}
+
+/* Full View Styles */
+.full-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 100;
+    display: none; /* Changed via JS */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.full-view.visible {
+    display: flex; /* Kept in sync via JS timeout if needed, but opacity handles transition */
+}
+
+#full-view-canvas {
+    border: 6px solid var(--border-color);
+    border-radius: 12px;
+    image-rendering: pixelated;
+    background-color: #050510;
+    max-width: 95vw;
+    max-height: 85vh;
+    box-shadow: 0 0 30px rgba(201, 10, 66, 0.4);
+}
+
+#close-full-view {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    margin-top: 0;
+}
+
+.fade-out {
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-30px);
+        visibility: hidden;
+    }
+}
